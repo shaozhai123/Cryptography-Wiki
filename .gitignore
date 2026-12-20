@@ -19,3 +19,6 @@ credentials/
 .vscode/
 .DS_Store
 Thumbs.db
+
+.obsidian/*
+!.obsidian/graph.json

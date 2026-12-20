@@ -27,6 +27,8 @@ Cryptography Wiki 是一个以 Obsidian 为本地知识库、以 MkDocs Material
 
 直接将该仓库作为 Obsidian Vault 打开。项目原始页面使用 Obsidian WikiLink；在线构建不会改写这些 Markdown 源文件。
 
+关系图谱已共享到 `.obsidian/graph.json`，默认隐藏同名 `README`、模板、构建目录和维护文件，并按知识模块着色。打开 [[00-项目治理/密码学术语关系图|密码学术语关系图]] 后启动 Graph view，可获得以术语和正式知识页为中心的图谱。
+
 ### 构建在线文档
 
 ```powershell

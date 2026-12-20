@@ -5,9 +5,9 @@ Cryptography Wiki 是一个以 Obsidian 为本地知识库、以 MkDocs Material
 ## 项目地址
 
 - GitHub：[shaozhai123/Cryptography-Wiki](https://github.com/shaozhai123/Cryptography-Wiki)
-- Gitee：待创建（当前建库授权不足）
+- Gitee：[zheyue1215/cryptography-wiki](https://gitee.com/zheyue1215/cryptography-wiki)
 
-GitHub 当前为主发布平台；Gitee 镜像将在仓库创建权限补齐后同步，并验证两端分支 SHA 一致。
+两个平台保持相同提交和分支内容。
 
 ## 内容结构
 

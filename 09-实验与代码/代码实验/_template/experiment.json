@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "XX-short-name",
+  "title": "实验名称",
+  "directory": "_template",
+  "status": "Draft",
+  "security_class": "educational",
+  "next_action": "填写实验目标、理论链接和测试入口。",
+  "theory_links": [
+    "09-实验与代码/代码实验/README.md"
+  ],
+  "purpose": "描述实验目的与验证边界。",
+  "inputs": [
+    "待填写输入"
+  ],
+  "outputs": [
+    "待填写输出"
+  ],
+  "tests": [],
+  "benchmarks": []
+}

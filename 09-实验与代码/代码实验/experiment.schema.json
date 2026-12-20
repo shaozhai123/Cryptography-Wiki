@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cryptography-wiki-experiment.schema.json",
+  "title": "Cryptography Wiki Experiment Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "directory",
+    "status",
+    "security_class",
+    "theory_links",
+    "purpose",
+    "inputs",
+    "outputs",
+    "tests",
+    "benchmarks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "directory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["Draft", "Reviewed", "Verified", "Needs Update"]
+    },
+    "security_class": {
+      "enum": ["educational", "production"]
+    },
+    "audit_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "theory_links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commandItem"
+      }
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commandItem"
+      }
+    }
+  },
+  "$defs": {
+    "commandItem": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "language", "entry"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "const": "python"
+            },
+            "entry": {
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "language", "sources"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "const": "cpp"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "cxxflags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "01-finite-field-gf256",
+  "title": "有限域 GF(2^8) 运算验证",
+  "directory": "01-有限域GF2^8",
+  "status": "Verified",
+  "security_class": "educational",
+  "next_action": "作为后续 S 盒与差分分析实验的有限域基础，持续纳入回归测试。",
+  "theory_links": [
+    "01-数学基础/抽象代数与有限域/有限域与GF2^8.md",
+    "09-实验与代码/算法实验/有限域GF2^8运算验证.md"
+  ],
+  "purpose": "验证 AES 指定不可约多项式构造的 GF(2^8) 运算并比较 Python 与 C++ 测试结果。",
+  "inputs": [
+    "AES 约化多项式 0x11B",
+    "test_vectors.tsv 共享标准向量",
+    "全部 8 位字节输入与确定性基准参数"
+  ],
+  "outputs": [
+    "Python 与 C++ 测试结果",
+    "不可约性、乘法表、逆元和公理检查结果",
+    "C++ 性能基线与校验字节"
+  ],
+  "tests": [
+    {
+      "name": "python-exhaustive-gf256",
+      "language": "python",
+      "entry": "verify_gf256.py"
+    },
+    {
+      "name": "python-shared-vectors",
+      "language": "python",
+      "entry": "test_gf256_vectors.py"
+    },
+    {
+      "name": "cpp17-exhaustive-gf256",
+      "language": "cpp",
+      "sources": [
+        "gf256_tests.cpp"
+      ],
+      "cxxflags": [
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "cpp17-gf256-benchmark",
+      "language": "cpp",
+      "sources": [
+        "benchmark_gf256.cpp"
+      ],
+      "cxxflags": [
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ]
+    }
+  ]
+}

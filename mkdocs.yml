@@ -1,0 +1,183 @@
+site_name: Cryptography Wiki
+site_description: 面向学习、研究与实验复现的密码学知识库
+site_url: !ENV [SITE_URL, "http://127.0.0.1:8000/"]
+docs_dir: build/mkdocs-src
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: zh
+  font: false
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: 切换到暗色主题
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到亮色主题
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 4
+      slugify: !!python/name:tools.mkdocs_slug.slugify
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.smartsymbols
+  - pymdownx.caret
+  - pymdownx.tilde
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid-init.js
+
+nav:
+  - 首页: index.md
+  - 知识体系导航: knowledge-index.md
+  - 项目治理:
+      - 治理总览: 00-项目治理/README.md
+      - 贡献规范: 00-项目治理/贡献规范.md
+  - 数学基础:
+      - 模块总览: 01-数学基础/README.md
+      - 知识地图: 01-数学基础/知识地图.md
+      - 数论:
+          - 数论总览: 01-数学基础/数论/README.md
+          - 模运算与同余: 01-数学基础/数论/模运算与同余.md
+      - 抽象代数与有限域:
+          - 模块总览: 01-数学基础/抽象代数与有限域/README.md
+          - 群、环与域: 01-数学基础/抽象代数与有限域/群环域.md
+          - 有限域与 GF(2^8): 01-数学基础/抽象代数与有限域/有限域与GF2^8.md
+      - 概率论与信息论: 01-数学基础/概率论与信息论/README.md
+      - 计算复杂性: 01-数学基础/计算复杂性/README.md
+  - 对称密码:
+      - 模块总览: 02-对称密码/README.md
+      - 分组密码: 02-对称密码/分组密码/README.md
+      - 流密码: 02-对称密码/流密码/README.md
+      - 哈希函数: 02-对称密码/哈希函数/README.md
+      - 消息认证码: 02-对称密码/消息认证码/README.md
+      - 认证加密: 02-对称密码/认证加密/README.md
+  - 公钥密码:
+      - 模块总览: 03-公钥密码/README.md
+      - RSA与整数分解: 03-公钥密码/RSA与整数分解/README.md
+      - 离散对数与 Diffie-Hellman: 03-公钥密码/离散对数与Diffie-Hellman/README.md
+      - 椭圆曲线密码: 03-公钥密码/椭圆曲线密码/README.md
+      - 双线性对与高级原语: 03-公钥密码/双线性对与高级原语/README.md
+      - 公钥密码安全模型: 03-公钥密码/公钥密码安全模型/README.md
+  - 密码协议:
+      - 模块总览: 04-密码协议/README.md
+      - 数字签名: 04-密码协议/数字签名/README.md
+      - 密钥交换: 04-密码协议/密钥交换/README.md
+      - 身份认证: 04-密码协议/身份认证/README.md
+      - 零知识证明: 04-密码协议/零知识证明/README.md
+      - 安全多方计算: 04-密码协议/安全多方计算/README.md
+      - 秘密共享: 04-密码协议/秘密共享/README.md
+      - 可证明安全: 04-密码协议/可证明安全/README.md
+      - 形式化验证: 04-密码协议/形式化验证/README.md
+  - 密码分析:
+      - 模块总览: 05-密码分析/README.md
+      - 对称密码分析: 05-密码分析/对称密码分析/README.md
+      - 公钥密码分析: 05-密码分析/公钥密码分析/README.md
+      - 侧信道分析: 05-密码分析/侧信道分析/README.md
+      - 故障注入分析: 05-密码分析/故障注入分析/README.md
+      - 量子计算威胁: 05-密码分析/量子计算威胁/README.md
+      - 安全评估与测试: 05-密码分析/安全评估与测试/README.md
+  - 密码工程与应用:
+      - 模块总览: 06-密码工程与应用/README.md
+      - 密码标准与合规: 06-密码工程与应用/密码标准与合规/README.md
+      - 国密算法与应用: 06-密码工程与应用/国密算法与应用/README.md
+      - 密钥管理: 06-密码工程与应用/密钥管理/README.md
+      - PKI与数字证书: 06-密码工程与应用/PKI与数字证书/README.md
+      - TLS与网络协议安全: 06-密码工程与应用/TLS与网络协议安全/README.md
+      - 身份与访问管理: 06-密码工程与应用/身份与访问管理/README.md
+      - 密码实现安全: 06-密码工程与应用/密码实现安全/README.md
+      - 安全硬件与可信执行环境: 06-密码工程与应用/安全硬件与可信执行环境/README.md
+  - 后量子与量子密码:
+      - 模块总览: 07-后量子与量子密码/README.md
+      - 格密码: 07-后量子与量子密码/格密码/README.md
+      - 基于编码的密码: 07-后量子与量子密码/基于编码的密码/README.md
+      - 基于哈希的签名: 07-后量子与量子密码/基于哈希的签名/README.md
+      - 多变量公钥密码: 07-后量子与量子密码/多变量公钥密码/README.md
+      - 基于同源的密码: 07-后量子与量子密码/基于同源的密码/README.md
+      - 量子密钥分发: 07-后量子与量子密码/量子密钥分发/README.md
+      - 量子随机数: 07-后量子与量子密码/量子随机数/README.md
+      - 后量子迁移: 07-后量子与量子密码/后量子迁移/README.md
+  - 论文与标准:
+      - 模块总览: 08-论文与标准/README.md
+      - 论文阅读: 08-论文与标准/论文阅读/README.md
+      - 标准与 RFC: 08-论文与标准/标准与RFC/README.md
+      - 综述与专题: 08-论文与标准/综述与专题/README.md
+      - 开放问题: 08-论文与标准/开放问题/README.md
+      - 文献索引: 08-论文与标准/文献索引/README.md
+  - 实验与代码:
+      - 模块总览: 09-实验与代码/README.md
+      - 算法实验:
+          - 算法实验总览: 09-实验与代码/算法实验/README.md
+          - 有限域 GF(2^8) 运算验证: 09-实验与代码/算法实验/有限域GF2^8运算验证.md
+      - 统一实验框架: 09-实验与代码/代码实验/FRAMEWORK.md
+      - 实验路线图: 09-实验与代码/代码实验/实验路线图.md
+      - 代码实验:
+          - 代码实验总览: 09-实验与代码/代码实验/README.md
+          - 有限域 GF(2^8): 09-实验与代码/代码实验/01-有限域GF2^8/README.md
+          - 实验模板: 09-实验与代码/代码实验/_template/README.md
+      - 测试向量与复现: 09-实验与代码/测试向量与复现/README.md
+      - 实验环境: 09-实验与代码/实验环境/README.md
+  - 模板:
+      - 模板总览: 90-模板/README.md
+      - 知识文章模板: 90-模板/知识文章模板.md
+      - 论文阅读模板: 90-模板/论文阅读模板.md
+      - 算法实验模板: 90-模板/算法实验模板.md
+  - 附件:
+      - 附件总览: 91-附件/README.md
+      - 图片: 91-附件/图片/README.md
+      - PDF与文献: 91-附件/PDF与文献/README.md
+      - 数据与测试向量: 91-附件/数据与测试向量/README.md
+      - 其他附件: 91-附件/其他附件/README.md

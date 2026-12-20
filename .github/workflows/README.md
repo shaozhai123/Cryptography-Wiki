@@ -33,3 +33,7 @@ SITE_URL: https://<owner>.github.io/<repository>/
 - `id-token: write`
 
 工作流不会修改 Obsidian Markdown，只使用生成后的 `site/`。
+
+## 维护工作流
+
+`maintenance.yml` 在 Pull Request、`main`/`dev` 推送和手动触发时运行本地维护检查；每周一定时运行外部参考资料审计。检查报告作为 GitHub Actions artifact 上传。

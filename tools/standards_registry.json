@@ -1,0 +1,63 @@
+{
+  "current_as_of": "2026-12-20",
+  "standards": [
+    {
+      "id": "FIPS 197",
+      "title": "Advanced Encryption Standard (AES)",
+      "status": "active",
+      "current_version": "Updated 2023-05-09",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "next_review": "2027-05-09",
+      "notes": "2023 update was editorial; no technical algorithm change."
+    },
+    {
+      "id": "RFC 8017",
+      "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "status": "active",
+      "current_version": "November 2016",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017",
+      "next_review": "2027-05-09",
+      "notes": "Obsoletes RFC 3447."
+    },
+    {
+      "id": "FIPS 203",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "status": "active",
+      "current_version": "2024-08-13",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "next_review": "2027-08-13",
+      "notes": "ML-KEM standard for future experiment integration."
+    },
+    {
+      "id": "FIPS 204",
+      "title": "Module-Lattice-Based Digital Signature Standard",
+      "status": "active",
+      "current_version": "2024-08-13",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "next_review": "2027-08-13",
+      "notes": "ML-DSA standard for future content."
+    },
+    {
+      "id": "FIPS 205",
+      "title": "Stateless Hash-Based Digital Signature Standard",
+      "status": "active",
+      "current_version": "2024-08-13",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "next_review": "2027-08-13",
+      "notes": "SLH-DSA standard for future content."
+    }
+  ],
+  "obsolete_patterns": [
+    {
+      "pattern": "RFC 3447",
+      "replacement": "RFC 8017",
+      "reason": "RFC 3447 was obsoleted by RFC 8017."
+    },
+    {
+      "pattern": "FIPS 46-3",
+      "replacement": "Current symmetric standards",
+      "reason": "FIPS 46-3 was withdrawn."
+    }
+  ]
+}
+

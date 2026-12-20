@@ -157,6 +157,9 @@ def source_files(vault_root: Path) -> list[Path]:
     excluded_root_files = {
         "README.md",
         "CONTRIBUTING.md",
+        "MAINTENANCE.md",
+        "ROADMAP.md",
+        "CHANGELOG.md",
         "CODE_OF_CONDUCT.md",
         "SECURITY.md",
     }

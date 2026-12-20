@@ -19,6 +19,7 @@ Cryptography Wiki 是一个以 Obsidian 为本地知识库、以 MkDocs Material
 - `tools/`：Obsidian → MkDocs 转换、构建与链接检查工具。
 - `mkdocs.yml`：Material 主题、分类导航、中文搜索、LaTeX 与 Mermaid 配置。
 - `.github/workflows/deploy-pages.yml`：GitHub Pages 自动发布。
+- `.github/workflows/maintenance.yml`：Pull Request、推送和每周维护检查。
 
 ## 本地使用
 
@@ -71,6 +72,13 @@ py -3 lab_runner.py bench-all
 - `main`：稳定版本。
 - `dev`：日常集成。
 - `feature/*`：功能开发。
+
+## 长期维护
+
+- [MAINTENANCE.md](MAINTENANCE.md)：检查矩阵、质量评分、标准更新和维护周期。
+- [ROADMAP.md](ROADMAP.md)：知识、实验和发布路线图。
+- [CHANGELOG.md](CHANGELOG.md)：版本变更记录。
+- [CONTRIBUTING.md](CONTRIBUTING.md)：贡献、分支、提交和审核规范。
 
 ## 许可证
 

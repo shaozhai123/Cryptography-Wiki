@@ -1,0 +1,78 @@
+{
+  "excluded_files": [
+    "00-项目治理/术语表.md"
+  ],
+  "canonical_terms": [
+    {
+      "zh": "模运算",
+      "en": "modular arithmetic",
+      "deprecated": []
+    },
+    {
+      "zh": "同余",
+      "en": "congruence",
+      "deprecated": []
+    },
+    {
+      "zh": "模逆元",
+      "en": "modular inverse",
+      "deprecated": ["模倒数"]
+    },
+    {
+      "zh": "有限域",
+      "en": "finite field",
+      "deprecated": ["有限域场"]
+    },
+    {
+      "zh": "不可约多项式",
+      "en": "irreducible polynomial",
+      "deprecated": []
+    },
+    {
+      "zh": "分组密码",
+      "en": "block cipher",
+      "deprecated": ["块密码"]
+    },
+    {
+      "zh": "消息认证码",
+      "en": "message authentication code",
+      "deprecated": ["消息鉴别码"]
+    },
+    {
+      "zh": "认证加密",
+      "en": "authenticated encryption",
+      "deprecated": []
+    },
+    {
+      "zh": "数字签名",
+      "en": "digital signature",
+      "deprecated": []
+    },
+    {
+      "zh": "密钥交换",
+      "en": "key exchange",
+      "deprecated": []
+    },
+    {
+      "zh": "零知识证明",
+      "en": "zero-knowledge proof",
+      "deprecated": []
+    },
+    {
+      "zh": "椭圆曲线密码",
+      "en": "elliptic curve cryptography",
+      "deprecated": ["椭圆曲线加密"]
+    },
+    {
+      "zh": "后量子密码",
+      "en": "post-quantum cryptography",
+      "deprecated": []
+    },
+    {
+      "zh": "格密码",
+      "en": "lattice-based cryptography",
+      "deprecated": []
+    }
+  ]
+}
+
